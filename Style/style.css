@@ -1,0 +1,508 @@
+/* Base reset and global layout settings */
+html,body{
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    direction: rtl;
+}
+/* Main page background and center alignment */
+body{
+    font-family: "vazirmatn",sans-serif;
+    display: flex;
+    background-image: url('../Pics/My-Background.webp');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+/* Main glassmorphism container */
+.main-container{
+    height: 38.5rem;
+    width: 37rem;
+    display: block;
+    flex-direction: row;
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border-radius: 1.5rem;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+/* Form title styling */
+.title{
+    display: block;
+    padding: 0.5rem;
+    margin: 0.2rem;
+}
+/* Two-column form layout */
+.container{
+    justify-content: right;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 2rem;
+    margin: 0.5rem;
+    padding: 0;
+    background-color: transparent;
+    align-items: flex-start;
+}
+.first-info label{
+    justify-content: right;
+    margin-top: 0.5rem;
+    margin-bottom: 0.2rem;
+    font-size: 0.8rem;
+}
+.first-info input{
+    width: 10rem;
+    display: flex;
+    font-family: "vazirmatn",sans-serif;
+    padding-right: 0.3rem;
+    padding-top: 0.3rem;
+    padding-bottom: 0.3rem;
+    margin-top: 0.2rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.8rem;
+    border-radius: 0.8rem;
+    border: 0.01rem solid;
+    border-color: rgb(173, 170, 170);
+    background-color: transparent;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); 
+}
+/* Left section: basic user information */
+.first-info{
+    flex: 0.6;
+    display: flex;
+    flex-direction: column;
+    justify-content: right;
+    margin-right: 1.5rem;
+}
+/* Vertical separator between form sections */
+.line{
+    flex-direction: column;
+    width: 2px;
+    border-radius: 5px;
+    align-self: stretch;
+    margin: 0 0.5rem;
+    background:linear-gradient(
+        rgba(255,255,255,0),
+        rgba(255,255,255,0.5),
+        rgba(255,255,255,0)
+    );
+}
+/* Right section: additional user details */
+.second-info{
+    flex: 0.8;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+.second-info input{
+    display: flex;
+    font-family: "vazirmatn",sans-serif;
+    padding-right: 0.3rem;
+    padding-top: 0.3rem;
+    width: 88%;
+    padding-bottom: 0.3rem;
+    margin-top: 0.3rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.8rem;
+    border-radius: 0.8rem;
+    border: 0.01rem solid;
+    border-color: rgb(173, 170, 170);
+    background-color: transparent; 
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+.second-info label{
+    margin-top: 0.5rem;
+    margin-bottom: 0.2rem;
+    font-size: 0.8rem;
+}
+.city{
+    font-family: "vazirmatn",sans-serif;
+     padding-bottom: 0.5rem;
+    margin-top: 0.2rem;
+    margin-bottom: 1.8rem;
+    font-size: 0.8rem;
+    border-radius: 0.8rem;
+    width: 90.5%;
+    border: 0.01rem solid;
+    border-color: rgb(173, 170, 170);
+    background-color: transparent;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); 
+}
+.province{
+    font-family: "vazirmatn",sans-serif;
+    width: 90.5%;
+     padding-bottom: 0.5rem;
+    margin-top: 0.2rem;
+    margin-bottom: 1rem;
+    font-size: 0.8rem;
+    border-radius: 0.8rem;
+    border: 0.01rem solid;
+    border-color: rgb(173, 170, 170);
+    background-color: transparent; 
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+.gender-options{
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: right;
+    margin-bottom: 0.6rem;
+}
+.gender-options label{
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+}
+/* Submit button container */
+.submit{
+    display: block;
+    direction: ltr;
+    padding-left: 1.5rem;
+    padding-bottom: 1rem;
+    margin-bottom: 5rem;
+}
+.submitt{
+    width: 5rem;
+    height: 1.5rem;
+    border-radius: 0.5rem;
+    border: 1px;
+    background-color: rgb(223, 185, 238);
+    font-family: "vazirmatn",sans-serif;
+    font-weight: bold;
+}
+/* Popup overlays for verification and success messages */
+#popup-overlay, #popup-success{
+    display: none;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    inset: 0;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 1000;
+}
+#popup-overlay.active,#popup-success.active{
+    display: flex;
+}
+#popup, #popup-success-content{
+    background:rgba(255,255,255, 0.9);
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    max-width: 320px;
+    width: 90%;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255, 0.3);
+    text-align: center;
+    font-family: "amiri",serif;
+}
+#popup input#code{
+    width: 100%;
+    font-size: 2rem;
+    letter-spacing: 1rem;
+    text-align: center;
+    padding: 0.5rem;
+    margin: 1rem 0;
+    border: 2px solid #ccc;
+    border-radius: 0.5rem;
+    outline: none;
+    background-color: #fff;
+}
+#timer{
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: #555;
+}
+#resend{
+    color: #f7fad0;
+    cursor: pointer;
+    text-decoration: underline;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+#code::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  background:
+    repeating-linear-gradient(
+      to right,
+      #000 0,
+      #000 2px,
+      transparent 2px,
+      transparent 22px
+    );
+  pointer-events: none;
+}
+.required{
+    color: blueviolet;
+    margin-left: 0.2rem;
+    font-weight: bold;
+}
+/* Toggle password visibility icon */
+.toggle-password{
+    position: absolute;
+    top: 51%;
+    left: 1.5rem;
+    transform: translate(-60%);
+    width: 20px;
+    height: 20px;
+    background-image: url('eye.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.input-wrapper{
+    position: relative;
+    width: 100%;
+    margin-bottom: 0.5rem;
+}
+.input-wrapper input{
+    font-family: "vazirmatn",sans-serif;
+    padding-right: 0.3rem;
+    padding-top: 0.3rem;
+    width: 92%;
+    padding-bottom: 0.3rem;
+    margin-top: 0.2rem;
+    font-size: 0.8rem;
+    border-radius: 0.8rem;
+    border: 0.01rem solid;
+    border-color: rgb(173, 170, 170);
+    background-color: transparent; 
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+.toggle-password img{
+    width: 100%;
+    height: 100%;
+    user-select: none;
+    pointer-events: none;
+}
+#password-error{
+position: absolute;
+top: 100%;
+left: 0;
+margin-top: 0.2rem;
+color: red;
+font-size: 0.75rem;
+z-index: 1;
+display: block;
+}
+.tooltip{
+    display: none;
+    position: absolute;
+    top: 100%;
+    left:0;
+    background-color:  #e0e0e0;
+    color: #2e0854;
+    padding: 0.3rem 0.5rem;
+    font-size: 0.6rem;
+    border-radius: 0.5rem;
+    width: 150px;
+    z-index: 10;
+}
+input:hover ~ .tooltip,
+input:focus ~ .tooltip{
+    display: block;
+}
+input{
+    position: relative;
+}
+label{
+    position: relative;
+    display: inline-block;
+}
+#password-error,
+.error,
+.NameError{
+    display: block;
+    min-height: 0.6rem;
+    line-height: 0.6rem;
+    color:red;
+    font-size: 0.5rem;
+    bottom: 0;
+    font-family: "Vazirmatn",sans-serif;
+    text-align: right;  
+    position: relative; 
+    width: 100%;
+}
+/* Validation error messages */
+#password-error,
+.error,
+.NameError{
+    content: "";
+}
+#resend-btn{
+    display:none; 
+    color:#f7fad0; 
+    cursor:pointer; 
+    font-weight:bold; 
+    text-decoration:underline
+}
+#timer {
+  font-family: "Vazirmatn", sans-serif;
+  direction: ltr; 
+  font-size: 1rem; 
+  color: #333;     
+}
+#popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5); 
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  font-family: "Vazirmatn", sans-serif;
+}
+
+
+#popup  {
+  font-family: "Vazirmatn",sans-serif;
+  background: rgba(25, 25, 25, 0.3); 
+  color: #f5e6c4; 
+  padding: 1.5rem 2rem;
+  border-radius: 1rem;
+  width: 90%;
+  max-width: 360px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  animation: fadeIn 0.3s ease;
+}
+
+#popup-title {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+  color: #f7fad0;
+}
+
+#popup input#code {
+  font-family: "Vazirmatn",sans-serif;
+  unicode-bidi: bidi-override;
+  width: 12rem; 
+  padding: 0.2rem 0;
+  font-size: 1.5rem;
+  letter-spacing: 0.5rem;
+  font-weight: bold;
+  text-align: center;
+  border: none;
+  border-bottom: 2px solid #f5e6c4; 
+  color: #6a1b9a;
+  border-radius: 0.5rem;
+  outline: none;
+  direction: ltr;
+}
+
+#popup input#code::placeholder {
+  color: #f5e6c4;
+  opacity: 0.5;
+}
+
+#timer {
+  font-size: 1rem;
+  color: #6a1b9a; 
+  margin: 0.5rem 0 1rem 0;
+}
+
+#resend-btn {
+     font-family: "Vazirmatn",sans-serif;
+  display: none;
+  color: #f5e6c4;
+  cursor: pointer;
+  margin-bottom: 1rem;
+}
+#resend-btn:hover {
+  color: #d1c29d;
+}
+
+.popup-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.popup-buttons button {
+  flex: 1;
+  padding: 0.5rem 0;
+  font-size: 0.9rem;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+#confirm {
+  font-family: "Vazirmatn",sans-serif;
+  background: #6a1b9a;
+  color: #f5e6c4;
+}
+#confirm:hover {
+  background: #4a148c;
+}
+
+#cancel {
+  font-family: "Vazirmatn",sans-serif;
+  background: #444;
+  color: #f5e6c4;
+}
+#cancel:hover {
+  background: #222;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+#code-error {
+    color: red;
+    font-size: 0.8rem;
+    margin-top: 0.2rem;
+    display: block;
+    text-align: center;
+}
+ #popup-success-content{
+  font-family: "Vazirmatn",sans-serif;
+  background: rgba(25, 25, 25, 0.6); 
+  color: #f5e6c4;
+  padding: 1.5rem 2rem;
+  border-radius: 1rem;
+  width: 50%;
+  max-width: 20rem;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  animation: fadeIn 0.3s ease;
+ }
+.popup-buttons button,
+#continue {
+    font-family: "Vazirmatn",sans-serif;
+    padding: 5px 25px;
+    margin: 1rem;
+    border: none;
+    border-radius: 8px;
+    background: rgba(168, 165, 165, 0.2);
+    color: #fff;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}

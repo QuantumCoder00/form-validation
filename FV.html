@@ -1,0 +1,110 @@
+<!--
+  Early Form Validation Project
+  Built with HTML, CSS and Vanilla JavaScript
+-->
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Page meta and font imports -->
+    <title>Form Validation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap" rel="stylesheet">
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="Style/style.css">
+</head>
+<body>
+    <!-- Verification code popup -->
+    <div id="popup-overlay">
+    <div id="popup">
+        <h2 id="popup-title"> لطفا رمز ارسال شده به ایمیل را وارد کنید</h2>
+        <input type="text" maxlength="6" id="code"/><span id="code-error" class="error"></span>
+        <p id="timer">02:00</p>
+        <p id="resend-btn">ارسال مجدد رمز</p>
+        <div id="resend">ارسال رمز به شماره موبایل</div>
+        <div class="popup-buttons">
+            <button id="confirm">تایید</button>
+            <button id="cancel">انصراف</button>
+        </div>
+    </div>
+</div>
+<!-- Success message popup -->
+<div id="popup-success">
+    <div id="popup-success-content">
+        <h2>عملیات با موفقیت انجام شد</h2>
+        <button id="continue"> ادامه </button>
+    </div>
+</div>
+    <!-- Main registration form container -->
+    <div class="main-container">
+     <div class="title">فرم عضویت</div>
+     <div class="container">
+        <!-- Required user credentials -->
+        <div class="first-info">
+            <label for="national-id" class="first-field">شماره ملی<span class="required">*</span>
+            <input type="text" id="national-id"/>
+            <span class="tooltip">شماره ملی باید 10 رقم باشد</span></label>
+            <span class="error" id="national-id-error"></span>
+            <label for="mobile-number" class="Second-field">شماره موبایل<span class="required">*</span>
+            <input type="text" id="mobile-number"/><span class="tooltip">شماره موبایل خود را با 0 وارد کنید</span></label>
+            <span class="error" id="mobile-number-error"></span>
+            <label for="e-mail" class="third-field">ایمیل<span class="required">*</span>
+            <input type="text" id="e-mail"/><span class="tooltip">مثال:user@example.com</span></label>
+            <span class="error" id="e-mail-error"></span>
+            <label for="user-name" class="forth-field">نام کاربری<span class="required">*</span>
+            <input type="text" id="user-name"/><span class="tooltip">نام کاربری باید حداقل 3 کاراکنر باشد و شامل حروف فارسی و انگلیسی و اعداد باشذ در انتها یا ابتدای نام کاربری از _ استفاده نکنید</span></label>
+            <span class="error" id="user-name-error"></span>
+            <div class="input-wrapper">
+            <label for="password" class="fifth-field">رمز عبور<span class="required">*</span></label>
+            <input type="password" id="password"/>
+            <span class="toggle-password" id="togglepassword"><img src="Pics/eye.svg" alt="toggle-password vizibility"/></span>
+            <span class="tooltip">پسورد باید شامل حداقل 8 کاراکتر و حداقل یک حرف بزرگ،یک حرف کوچک،یک کاراکتر خاص و عدد باشد</span>
+            <span class="error" id="password-error"></span>
+        </div>
+        <!-- Password input with visibility toggle -->
+        <div class="input-wrapper">
+            <label for="re-password" class="sixth-field">تکرار رمز عبور<span class="required">*</span></label>
+            <input type="password" id="re-password"/>
+            <span class="toggle-password" id="togglepassword"><img src="Pics/eye.svg" alt="toggle-password vizibility"/></span>
+            <span class="tooltip">باید کاملا با پسورد مطابقت داشته باشد</span>
+            <span class="error" id="re-password-error"></span>
+        </div>
+        </div>
+        <div class="line"></div>
+        <!-- Optional personal information -->
+        <div class="second-info">
+            <label for="name" class="seventh-field">نام
+            <input type="text" id="name"/>
+            <span class="tooltip">حداقل سه کاراکتر شامل حروف فارسی و فاصله</span></label>
+            <span class="error" id="name-error"></span>
+             <label for="family" class="eighth-filed">نام خانوادگی
+             <input type="text" id="family">
+             <span class="tooltip">حداقل سه کاراکتر شامل حروف فارسی و فاصله</span></label>
+             <span class="error" id="family-error"></span>
+             <label for="gender" class="ninth-filed"> جنسیت </label>
+             <div class="gender-options"><label>
+             <input type="radio" name="gender"  value="male"/>مرد
+             </label>
+             <label>
+             <input type="radio" name="gender"  value="female"/>زن
+             </label>
+            </div>
+             <label for="province" class="tenth-field">استان</label>
+              <select id="province" class="province"></select>
+              <label for="city" class="eleventh-field">شهر:</label>
+              <select id="city" class="city"></select>
+              <label for="address" class="twelveth-field">آدرس
+              <input type="text" id="address"/><span class="tooltip">لطفا آدرس را کامل وارد کنید</span></label>
+        </div>
+     </div>
+     <!-- Form submit button -->
+     <div class="submit">
+        <button class="submitt" id="submit-btn">تایید</button>
+     </div>
+    </div>
+    <!-- Form validation logic -->
+    <script src="Script/Script.js" defer></script>
+</body>
+</html>
